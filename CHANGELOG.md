@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/tonylea/helm-chart-mylar3/compare/v2.0.0...v2.1.0) (2026-11-29)
+
+### Features
+
+* put the html_cache init container behind createHtmlCache, off by default ([7939da4](https://github.com/tonylea/helm-chart-mylar3/commit/7939da4cc6ad2cec528f44a74374c465f830e67b))
+
+### Bug Fixes
+
+* create html_cache before Mylar3 starts, so GetComics downloads work ([fb8ec67](https://github.com/tonylea/helm-chart-mylar3/commit/fb8ec6787bf449a5a3e7fc44baf8c68f43c1f1c0))
+
+### Documentation
+
+* say the kind test is a fresh install ([3aff0da](https://github.com/tonylea/helm-chart-mylar3/commit/3aff0daf8a804eddf8575b773a8cb8db983f9029))
+
 ## [2.0.0](https://github.com/tonylea/helm-chart-mylar3/compare/v1.0.1...v2.0.0) (2026-11-21)
 
 ### ⚠ BREAKING CHANGES
