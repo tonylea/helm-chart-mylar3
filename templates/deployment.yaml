@@ -32,6 +32,18 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      # Mylar3 only creates html_cache at start-up when direct downloads are already on,
+      # so turning them on in its UI leaves every GetComics download failing until a restart.
+      initContainers:
+        - name: html-cache
+          image: "lscr.io/linuxserver/mylar3:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          command:
+            - sh
+            - -c
+            - mkdir -p /config/mylar/cache/html_cache && chown {{ .Values.puid }}:{{ .Values.pgid }} /config/mylar /config/mylar/cache /config/mylar/cache/html_cache
+          volumeMounts:
+            - name: config
+              mountPath: /config
       containers:
         - name: mylar3
           image: "lscr.io/linuxserver/mylar3:{{ .Values.image.tag | default .Chart.AppVersion }}"
