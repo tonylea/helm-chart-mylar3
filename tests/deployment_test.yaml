@@ -51,6 +51,30 @@ tests:
           path: spec.template.spec.automountServiceAccountToken
           value: false
 
+  - it: leaves the html_cache folder to Mylar3 by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.initContainers
+
+  - it: creates Mylar3's html_cache folder, owned by its user, before it starts when asked
+    set:
+      createHtmlCache: true
+      puid: 1026
+      pgid: 100
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers
+          value:
+            - name: html-cache
+              image: lscr.io/linuxserver/mylar3:v0.11.0-ls281
+              command:
+                - sh
+                - -c
+                - mkdir -p /config/mylar/cache/html_cache && chown 1026:100 /config/mylar /config/mylar/cache /config/mylar/cache/html_cache
+              volumeMounts:
+                - name: config
+                  mountPath: /config
+
   - it: passes the user, group and timezone
     set:
       puid: 1026

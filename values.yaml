@@ -6,6 +6,8 @@ pgid: 1000
 
 timezone: UTC
 
+createHtmlCache: false
+
 resources: {}
 
 persistence:

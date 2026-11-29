@@ -5,6 +5,8 @@
 Deploys [Mylar3](https://github.com/MylarComics/mylar3) from LinuxServer's image, [`lscr.io/linuxserver/mylar3`](https://github.com/linuxserver/docker-mylar3), the one Mylar3's README links to.
 
 It runs one replica, and stops the old pod before starting the new one, since two copies of Mylar3 can't share one SQLite database.
+With `createHtmlCache` set, an init container creates `/config/mylar/cache/html_cache` before Mylar3 starts.
+GetComics downloads need that folder, and Mylar3 only creates it at start-up when direct downloads are already on.
 
 ## Values
 
@@ -14,6 +16,7 @@ It runs one replica, and stops the old pod before starting the new one, since tw
 | `puid` | `1000` |
 | `pgid` | `1000` |
 | `timezone` | `UTC` |
+| `createHtmlCache` | `false` |
 | `resources` | none |
 | `persistence.config.existingClaim` | none; the chart creates a claim |
 | `persistence.config.storageClassName` | the cluster's default class |

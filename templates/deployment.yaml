@@ -32,6 +32,18 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      {{- if .Values.createHtmlCache }}
+      initContainers:
+        - name: html-cache
+          image: "lscr.io/linuxserver/mylar3:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          command:
+            - sh
+            - -c
+            - mkdir -p /config/mylar/cache/html_cache && chown {{ .Values.puid }}:{{ .Values.pgid }} /config/mylar /config/mylar/cache /config/mylar/cache/html_cache
+          volumeMounts:
+            - name: config
+              mountPath: /config
+      {{- end }}
       containers:
         - name: mylar3
           image: "lscr.io/linuxserver/mylar3:{{ .Values.image.tag | default .Chart.AppVersion }}"
