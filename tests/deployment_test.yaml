@@ -51,8 +51,14 @@ tests:
           path: spec.template.spec.automountServiceAccountToken
           value: false
 
-  - it: creates Mylar3's html_cache folder, owned by its user, before it starts
+  - it: leaves the html_cache folder to Mylar3 by default
+    asserts:
+      - notExists:
+          path: spec.template.spec.initContainers
+
+  - it: creates Mylar3's html_cache folder, owned by its user, before it starts when asked
     set:
+      createHtmlCache: true
       puid: 1026
       pgid: 100
     asserts:
