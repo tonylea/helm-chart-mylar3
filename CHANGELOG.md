@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.0](https://github.com/tonylea/helm-chart-mylar3/compare/v2.1.0...v2.2.0) (2026-11-30)
+
+### Features
+
+* let a claim hold Mylar3's cache so a big download can't fill /config ([f172dc8](https://github.com/tonylea/helm-chart-mylar3/commit/f172dc8a6d71d0fe024ac4fb22745b6f3ce0d18d))
+
+### Documentation
+
+* drop the deployment-specific cache note from the requirements ([0ac6b18](https://github.com/tonylea/helm-chart-mylar3/commit/0ac6b18096cbb800c1ae0e8e709df9a41e1a1bb5))
+
 ## [2.1.0](https://github.com/tonylea/helm-chart-mylar3/compare/v2.0.0...v2.1.0) (2026-11-29)
 
 ### Features
