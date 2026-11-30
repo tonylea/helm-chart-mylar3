@@ -39,7 +39,7 @@ spec:
           command:
             - sh
             - -c
-            - mkdir -p /config/mylar/cache/html_cache && chown {{ .Values.puid }}:{{ .Values.pgid }} /config/mylar /config/mylar/cache /config/mylar/cache/html_cache
+            - mkdir -p /config/mylar/cache/html_cache
           volumeMounts:
             - name: config
               mountPath: /config
