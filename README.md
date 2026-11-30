@@ -21,6 +21,7 @@ GetComics downloads need that folder, and Mylar3 only creates it at start-up whe
 | `persistence.config.existingClaim` | none; the chart creates a claim |
 | `persistence.config.storageClassName` | the cluster's default class |
 | `persistence.config.size` | `5Gi` |
+| `persistence.cache.existingClaim` | none; the cache stays on `/config` |
 | `persistence.data` | none; at least one mount required |
 | `persistence.data[].name` | required; mounted at `/data/<name>` |
 | `persistence.data[].existingClaim` | none; the chart creates a claim |
@@ -35,6 +36,8 @@ GetComics downloads need that folder, and Mylar3 only creates it at start-up whe
 - A storage class for the claims the chart creates, the cluster's default unless named.
   `/config` holds Mylar3's SQLite database, so it needs block storage, not a network share such as NFS, whose locking SQLite can't rely on.
   A claim the chart creates is `ReadWriteOnce`, so sharing a data mount with a download client needs an existing claim.
+- Mylar3 saves GetComics downloads in `/config/mylar/cache` until they're post-processed, so a pack bigger than `/config` fills it and stops the database.
+  `persistence.cache.existingClaim` mounts a claim there instead, which can be a network share.
   Mylar3's own documentation is in [its repo](https://github.com/MylarComics/mylar3).
 - The Gateway API's `HTTPRoute` CRD, when `httpRoute.enabled` is set.
 
