@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.1](https://github.com/tonylea/helm-chart-mylar3/compare/v2.2.0...v2.2.1) (2026-11-30)
+
+### Bug Fixes
+
+* drop the html_cache init container's chown, which fails on NFS ([c37298f](https://github.com/tonylea/helm-chart-mylar3/commit/c37298fa80c28a33e65267034152013a33c8463f))
+
 ## [2.2.0](https://github.com/tonylea/helm-chart-mylar3/compare/v2.1.0...v2.2.0) (2026-11-30)
 
 ### Features
