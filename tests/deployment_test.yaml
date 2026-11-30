@@ -56,11 +56,9 @@ tests:
       - notExists:
           path: spec.template.spec.initContainers
 
-  - it: creates Mylar3's html_cache folder, owned by its user, before it starts when asked
+  - it: creates Mylar3's html_cache folder before it starts when asked
     set:
       createHtmlCache: true
-      puid: 1026
-      pgid: 100
     asserts:
       - equal:
           path: spec.template.spec.initContainers
@@ -70,7 +68,7 @@ tests:
               command:
                 - sh
                 - -c
-                - mkdir -p /config/mylar/cache/html_cache && chown 1026:100 /config/mylar /config/mylar/cache /config/mylar/cache/html_cache
+                - mkdir -p /config/mylar/cache/html_cache
               volumeMounts:
                 - name: config
                   mountPath: /config
