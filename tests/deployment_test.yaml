@@ -75,6 +75,19 @@ tests:
                 - name: config
                   mountPath: /config
 
+  - it: creates html_cache on the cache claim when given
+    set:
+      createHtmlCache: true
+      persistence.cache.existingClaim: my-cache
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].volumeMounts
+          value:
+            - name: config
+              mountPath: /config
+            - name: cache
+              mountPath: /config/mylar/cache
+
   - it: passes the user, group and timezone
     set:
       puid: 1026
@@ -192,6 +205,22 @@ tests:
             - name: data-comics-2
               persistentVolumeClaim:
                 claimName: my-comics-2
+
+  - it: mounts the cache claim over Mylar3's cache folder when given
+    set:
+      persistence.cache.existingClaim: my-cache
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: cache
+            mountPath: /config/mylar/cache
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: cache
+            persistentVolumeClaim:
+              claimName: my-cache
 
   - it: fails without a data mount
     set:
